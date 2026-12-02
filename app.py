@@ -15,7 +15,7 @@ st.set_page_config(page_title="DocuMind â€” Grounded Document Q&A", page_icon="ð
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 150
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 
 @st.cache_resource(show_spinner=False)
