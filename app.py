@@ -194,7 +194,7 @@ with st.sidebar:
                     st.session_state.document_chunks = chunks
                     st.session_state.faiss_index = build_faiss_index(chunks)
                     st.session_state.indexed_files = sorted({item["filename"] for item in chunks})
-                    st.success(f"Indexed {len(chunks)} chunks from {len(st.session_state.indexed_files)} PDF(s).")
+                    st.success("Processed")
                 except Exception as exc:
                     st.error(f"Indexing failed: {exc}")
 
