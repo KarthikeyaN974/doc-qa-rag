@@ -84,6 +84,15 @@ def build_faiss_index(chunks):
     return index
 
 
+def get_adaptive_top_k():
+    chunk_count = len(st.session_state.document_chunks)
+    if chunk_count == 0:
+        return 4
+
+    # Increase retrieval depth as the corpus grows, while keeping API context bounded.
+    return min(16, max(4, 4 + (chunk_count - 1) // 250))
+
+
 def retrieve(query, top_k):
     if st.session_state.faiss_index is None:
         return []
@@ -159,7 +168,6 @@ api_key = get_gemini_api_key()
 with st.sidebar:
     st.header("Configuration")
     uploaded_files = st.file_uploader("Upload PDF documents", type=["pdf"], accept_multiple_files=True)
-    top_k = st.slider("Top-K chunks", min_value=2, max_value=8, value=4)
 
     process_clicked = st.button("Process & Index PDFs", width="stretch")
 
@@ -223,7 +231,7 @@ if prompt:
         else:
             with st.spinner("Searching documents and generating an answer..."):
                 try:
-                    retrieved = retrieve(prompt, top_k)
+                    retrieved = retrieve(prompt, get_adaptive_top_k())
                     if not retrieved:
                         answer = "The provided documents do not contain enough information to answer this question."
                     else:

@@ -64,7 +64,7 @@ streamlit run app.py
 ### 5. Use the app
 
 1. Upload one or more PDF files.
-2. Select Top-K and click **Process & Index PDFs**.
+2. Click **Process & Index PDFs**. Retrieval depth is selected automatically from the indexed corpus size.
 3. Ask questions in the chat box.
 
 No uploaded PDF or customer API key is written to disk by the application.
