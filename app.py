@@ -237,7 +237,11 @@ if prompt:
                     else:
                         answer = generate_answer(api_key, prompt, retrieved)
                 except Exception as exc:
-                    answer = f"Sorry, the answer could not be generated due to an API or processing error: {exc}"
+                    error_text = str(exc).lower()
+                    if "401" in error_text or "unauthenticated" in error_text or "api key not valid" in error_text:
+                        answer = "Gemini authentication failed. The app administrator needs to replace GEMINI_API_KEY in Streamlit Secrets."
+                    else:
+                        answer = "Sorry, the answer could not be generated because Gemini or document processing encountered an error."
                     retrieved = []
 
             st.markdown(answer)
