@@ -1,5 +1,4 @@
 import io
-import sys
 
 import faiss
 import numpy as np
@@ -108,6 +107,14 @@ def retrieve(query, top_k):
     return results
 
 
+def get_gemini_api_key():
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+        return api_key.strip() if api_key else None
+    except Exception:
+        return None
+
+
 def generate_answer(api_key, question, retrieved_chunks):
     context = "\n\n".join(
         f"Source: {item['filename']}, p. {item['page']}\nContent: {item['text']}"
@@ -147,13 +154,17 @@ if "indexed_files" not in st.session_state:
 st.title("📚 DocuMind — Grounded Document Q&A")
 st.caption("Upload PDFs, build a local semantic index, and ask grounded questions with source citations.")
 
+api_key = get_gemini_api_key()
+
 with st.sidebar:
     st.header("Configuration")
-    api_key = st.text_input("Gemini API Key", type="password", help="Your key is used only for this session.")
     uploaded_files = st.file_uploader("Upload PDF documents", type=["pdf"], accept_multiple_files=True)
     top_k = st.slider("Top-K chunks", min_value=2, max_value=8, value=4)
 
-    process_clicked = st.button("Process & Index PDFs", use_container_width=True)
+    process_clicked = st.button("Process & Index PDFs", width="stretch")
+
+    if not api_key:
+        st.error("Gemini API key is not configured. Add GEMINI_API_KEY to Streamlit Secrets.")
 
     if process_clicked:
         if not uploaded_files:
@@ -206,7 +217,7 @@ if prompt:
             retrieved = []
             st.markdown(answer)
         elif not api_key:
-            answer = "Please enter your Gemini API Key in the sidebar."
+            answer = "The app is not configured with a Gemini API key. Please contact the app administrator."
             retrieved = []
             st.markdown(answer)
         else:

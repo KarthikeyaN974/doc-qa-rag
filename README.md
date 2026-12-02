@@ -8,9 +8,9 @@ A production-style Streamlit RAG application for asking questions about one or m
 - Overlapping text chunks with filename and page metadata
 - Cached `all-MiniLM-L6-v2` embeddings with cosine similarity
 - Fast local retrieval using FAISS `IndexFlatIP`
-- Gemini `gemini-2.5-flash` answers with grounded, cited responses
+- Gemini `gemini-3.5-flash-lite` answers with grounded, cited responses
 - Chat history and expandable retrieved-context transparency
-- Clean handling for unreadable PDFs, missing API keys, and API failures
+- Server-side API-key configuration and clean API failure handling
 
 ## Tech Stack
 
@@ -39,17 +39,32 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Run the app
+### 3. Configure the Gemini API key
+
+Create `.streamlit/secrets.toml` locally:
+
+```toml
+GEMINI_API_KEY = "your-gemini-api-key"
+```
+
+For Streamlit Community Cloud, open **App settings → Secrets** and add:
+
+```toml
+GEMINI_API_KEY = "your-gemini-api-key"
+```
+
+Never commit the real key or `.streamlit/secrets.toml`.
+
+### 4. Run the app
 
 ```powershell
 streamlit run app.py
 ```
 
-### 4. Use the app
+### 5. Use the app
 
-1. Enter a Gemini API key in the sidebar.
-2. Upload one or more PDF files.
-3. Select Top-K and click **Process & Index PDFs**.
-4. Ask questions in the chat box.
+1. Upload one or more PDF files.
+2. Select Top-K and click **Process & Index PDFs**.
+3. Ask questions in the chat box.
 
-No API key or uploaded document data is written to disk by the application.
+No uploaded PDF or customer API key is written to disk by the application.
